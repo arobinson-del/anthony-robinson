@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Robinson</title>
+<meta name="claude:search" content="A personal resume experience for a product marketing leader. Visitors press Open to enter, follow a logo timeline of every employer that jumps to each chapter, filter work by skill, and browse highlights, press and LinkedIn proof points, and an about-me section with family and travel photos. Like an interactive portfolio, personal website or visual CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1113;--panel:#171a1e;--panel2:#1d2126;--line:#2b3037;--ink:#f4f1ea;--soft:#a7aeb6;--acc:#ff6a3d;--acc2:#ffb199}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
+h2{font-size:clamp(30px,4vw,46px)}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:12px}
+.sub{color:var(--soft);max-width:62ch;margin:14px 0 0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center start;background:#0b0c0e;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .9s}
+#gate::before{content:"";position:absolute;top:0;right:0;bottom:0;width:min(56%,900px);background:url(img/stage.jpg) 38% 30%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+@media(max-width:760px){#gate{place-items:end start}#gate::before{width:100%;-webkit-mask-image:linear-gradient(0deg,transparent 25%,#000 70%);mask-image:linear-gradient(0deg,transparent 25%,#000 70%)}}
+#gate .in{position:relative;padding:max(6vw,20px);max-width:720px}
+#gate h1{font-size:clamp(44px,8vw,96px);letter-spacing:-.02em}
+#gate p{color:#d9d5cd;font-size:18px;margin:18px 0 30px;max-width:46ch}
+.open{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 28px;border-radius:999px;border:0;background:var(--acc);color:#16110f;font:600 18px Sora,sans-serif;cursor:pointer;box-shadow:0 10px 30px #ff6a3d55}
+.open span{display:inline-block;transition:transform .3s}
+.open:hover span{transform:translateX(5px)}
+body.entered #gate{transform:translateY(-100%);opacity:.6;pointer-events:none}
+/* nav */
+header.top{position:sticky;top:0;z-index:20;background:#0f1113e6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(5vw,16px);max-width:none}
+.brand{font:600 17px Sora,sans-serif;display:flex;gap:10px;align-items:center}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+nav.links{display:flex;gap:6px;overflow-x:auto}
+nav.links a{flex:none;text-decoration:none;color:var(--soft);font-size:15px;padding:10px 12px;border-radius:999px}
+nav.links a:hover{color:var(--ink);background:var(--panel)}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:#d9d5cd;max-width:58ch;margin:22px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{border:1px solid var(--line);color:var(--soft);padding:8px 14px;border-radius:999px;font-size:14px}
+.portrait{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:var(--panel)}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+/* path */
+.path{border-block:1px solid var(--line);background:var(--panel)}
+.track{overflow-x:auto;padding:10px 4px 18px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(6,minmax(118px,1fr));gap:12px;min-width:880px}
+.rail::before{content:"";position:absolute;left:4%;right:4%;top:46px;height:2px;background:linear-gradient(90deg,var(--line),var(--acc))}
+.node{position:relative;display:grid;justify-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:0}
+.node .tile{width:108px;height:92px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px var(--panel),0 12px 30px #0006;transition:transform .25s,box-shadow .25s}
+.node .tile img{width:80px;height:56px;object-fit:contain}
+.node .tile.red{background:#DA291C}
+.node b{font-weight:600;font-size:14px;text-align:center;line-height:1.25}
+.node small{color:var(--soft);font-size:13px}
+.node:hover .tile,.node:focus-visible .tile{transform:translateY(-5px);box-shadow:0 0 0 6px var(--panel),0 0 0 8px var(--acc),0 16px 34px #0008}
+.node.dim{opacity:.3}
+.hint{color:var(--soft);font-size:14px;margin-top:6px}
+/* experience */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#16110f;font-weight:600}
+.note{color:var(--soft);min-height:1.6em;font-size:15px}
+.ch{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,56px);padding-block:36px;border-top:1px solid var(--line);transition:background .6s}
+.ch.flash{background:linear-gradient(90deg,#ff6a3d1a,transparent 70%)}
+.ch.dim{opacity:.35}
+.ch .logo{width:150px;height:84px;border-radius:16px;background:#fff;display:grid;place-items:center}
+.ch .logo img{width:118px;height:58px;object-fit:contain}
+.ch .logo.red{background:#DA291C}
+.ch h3.co{font-size:24px;margin-top:16px}
+.ch .when{color:var(--soft);font-size:15px;margin-top:6px}
+.role+.role{margin-top:26px}
+.role h4{font:600 18px Sora,sans-serif;margin:0}
+.role .meta{color:var(--soft);font-size:14px;margin:4px 0 10px}
+.role ul{margin:0;padding-left:18px}
+.role li{margin:9px 0;max-width:72ch;color:#e4e0d8}
+.role li.hit{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
+.rbtn{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#16110f;font-weight:600;cursor:pointer;font-size:14px}
+.navres{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer;font-size:15px;margin-left:4px}
+footer .acts .ghost{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:16px}
+#rv{position:fixed;inset:0;z-index:60;background:#0b0c0ef2;display:none;flex-direction:column}
+#rv.on{display:flex}
+#rv .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+#rv .bar b{font:600 17px Sora,sans-serif}
+#rv .bar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+#rv .pages{overflow:auto;padding:24px 16px 48px;display:grid;justify-items:center;gap:20px}
+#rv .pages img{width:min(100%,880px);border-radius:8px;box-shadow:0 20px 50px #000a;background:#fff}
+/* highlights */
+.hl{background:var(--panel)}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:22px}
+.card h3{font-size:21px}
+.card p{color:var(--soft);margin:8px 0 0;font-size:15px}
+.card .big{font:700 clamp(44px,5vw,64px)/1 Sora,sans-serif;color:var(--acc)}
+.cta{display:inline-flex;margin-top:14px;align-items:center;gap:8px;min-height:44px;color:var(--acc2);font-weight:600;text-decoration:none}
+.cta:hover{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;margin-top:18px;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.stats div{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.stats b{display:block;font:700 34px/1 Sora,sans-serif}
+.stats span{display:block;color:var(--soft);font-size:14px;margin-top:8px}
+/* proof */
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+.plist a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;text-decoration:none;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.plist a:hover{border-color:var(--acc)}
+.plist .k{font-size:13px;font-weight:600;color:#16110f;background:var(--acc2);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.plist .k.li{background:#9cc3ff}.plist .k.vid{background:var(--acc)}
+.plist strong{display:block;font-weight:600;line-height:1.35}
+.plist em{display:block;font-style:normal;color:var(--soft);font-size:14px;margin-top:3px}
+.plist .arr{color:var(--soft)}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.fam{border-radius:28px;overflow:hidden;aspect-ratio:2/3}
+.fam img{width:100%;height:100%;object-fit:cover}
+.about p.lead{font-size:18px;color:#d9d5cd;margin:16px 0 0}
+.likes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.likes div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.likes h3{font-size:17px}
+.likes p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.peru{margin-top:18px;border-radius:24px;overflow:hidden;position:relative}
+.peru img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.peru figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,#000c);font-size:15px}
+.peru figcaption b{display:block;font:600 20px Sora,sans-serif}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:end}
+footer h2{font-size:clamp(30px,4vw,48px)}
+footer .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer .acts a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none}
+footer .acts a.pri{background:var(--acc);color:#16110f;border-color:var(--acc);font-weight:600}
+footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
+@media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr)}.plist{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:1}.fam{aspect-ratio:4/5}}
+@media(max-width:520px){.likes{grid-template-columns:minmax(0,1fr)}nav.links{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="locked">
+<div id="gate" role="dialog" aria-label="Welcome">
+ <div class="in">
+  <div class="kick">Product marketing leader · Seattle, WA</div>
+  <h1>Anthony Robinson</h1>
+  <p>Ten years of taking products and partnerships to market, across CPG, restaurants, grocery, real estate tech and home services. Come on in.</p>
+  <button class="open" id="open">Open <span>→</span></button>
+ </div>
+</div>
+
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><i></i>Anthony Robinson</div>
+  <nav class="links"><a href="#work">Work</a><a href="#highlights">Highlights</a><a href="#proof">Proof</a><a href="#about">About me</a><a href="#contact">Contact</a><button class="navres" data-resume>Resume</button></nav>
+ </div>
+</header>
+
+<main>
+ <section class="band hero">
+  <div class="wrap">
+   <div>
+    <div class="kick">Hi, I'm Anthony.</div>
+    <h1>I turn partnerships and products into growth.</h1>
+    <p class="lead">Product marketing leader with 10+ years across food, retail, real estate tech and home services. Today I lead go-to-market for Thumbtack's AI and retail partnerships, putting local pros in front of homeowners on Google, ChatGPT, Claude, Alexa+ and in Lowe's stores.</p>
+    <div class="tags"><button class="rbtn" data-resume>View my resume</button><span>Go-to-market</span><span>AI partnerships</span><span>Retail partnerships</span><span>Lifecycle</span><span>Launches</span></div>
+   </div>
+   <div class="portrait"><img src="img/stage.jpg" alt="Anthony presenting on stage at a Thumbtack event"></div>
+  </div>
+ </section>
+
+ <section class="band path" id="work">
+  <div class="wrap">
+   <div class="kick">The path</div>
+   <h2>From CPG and quick-service restaurants to grocery, real estate tech and AI-powered home services, I've taken products to market.</h2>
+   <p class="sub">Tap any logo to jump to that chapter of my experience.</p>
+   <div class="track"><div class="rail" id="rail"></div></div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap">
+   <div class="kick">Experience</div>
+   <h2>Measurable results in every role</h2>
+   <p class="sub">Pick a skill to see where I built it. Matching work is underlined and the other chapters fade.</p>
+   <div class="chips" id="chips"></div>
+   <div class="note" id="note"></div>
+   <div id="chapters"></div>
+  </div>
+ </section>
+
+
+ <section class="band hl" id="highlights">
+  <div class="wrap">
+   <div class="kick">Highlights</div>
+   <h2>Work that earns attention, from leaders and audiences</h2>
+   <div class="hgrid">
+    <div class="card"><div class="ph"><img src="img/award.jpg" alt="Thumbtack MarComms Influential Leadership award trophy engraved with Anthony Robinson"></div><div class="tx"><h3>Influential Leadership Award</h3><p>Thumbtack MarComms, for shaping the logged-out web strategy and homepage messaging with Product, Design and Data Science.</p></div></div>
+    <div class="card"><div class="tx" style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div><div class="big">10M+</div><h3 style="margin-top:14px">views on a Thumbtack video I creatively directed</h3><p>Concept to final cut, in partnership with Thumbtack's brand team.</p></div><a class="cta" href="https://www.facebook.com/Thumbtack/videos/1180508346875011/">Watch the video →</a></div></div>
+    <div class="card"><div class="tx"><div class="big">5</div><h3 style="margin-top:14px">AI platforms where I took Thumbtack pros to market</h3><p>Google AI Mode, Gemini, ChatGPT, Claude and Alexa+, plus the playbook that standardizes every AI launch.</p></div></div>
+   </div>
+   <div class="stats" id="stats"></div>
+  </div>
+ </section>
+
+ <section class="band" id="proof">
+  <div class="wrap">
+   <div class="kick">Proof points</div>
+   <h2>Launches the market noticed</h2>
+   <p class="sub">Launches I worked on, in the words of the companies that announced them.</p>
+   <div class="plist" id="plist"></div>
+  </div>
+ </section>
+
+ <section class="band about" id="about">
+  <div class="wrap">
+   <div class="fam"><img src="img/family.jpg" alt="Anthony with his wife and two daughters, dressed in white for a holiday portrait"></div>
+   <div>
+    <div class="kick">About me</div>
+    <h2>A #girldad who brings the same care home and to every launch</h2>
+    <p class="lead">Home base is my wife and our two daughters. Being a girl dad is the best title I'll ever hold. When I'm not launching something, you'll find me hunting down a great meal, getting a workout in, or mapping out where we go next.</p>
+    <div class="likes">
+     <div><h3>Family first</h3><p>A wife, two daughters and a very proud #girldad.</p></div>
+     <div><h3>Foodie</h3><p>I'll travel for a good meal and plan the trip around it.</p></div>
+     <div><h3>Workouts</h3><p>Training keeps me sharp, steady and ready for the day.</p></div>
+     <div><h3>Travel</h3><p>New places, new food, new perspective.</p></div>
+    </div>
+    <figure class="peru" style="margin-inline:0;margin-bottom:0"><img src="img/peru.jpg" alt="Anthony and his wife at Machu Picchu, Peru"><figcaption><b>Favorite place I've traveled: Peru</b>Machu Picchu with my wife.</figcaption></figure>
+   </div>
+  </div>
+ </section>
+</main>
+<div id="rv" role="dialog" aria-modal="true" aria-label="Anthony Robinson resume">
+ <div class="bar"><b>Resume · Anthony Robinson</b><button id="rvClose">Close</button></div>
+ <div class="pages"><img src="img/resume-1.png" alt="Resume page 1 of 2: contact, education and professional experience at Thumbtack and Compass"><img src="img/resume-2.png" alt="Resume page 2 of 2: experience at Amazon, McDonald's, Hershey's and Tyson Foods, plus skills and tools"></div>
+</div>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <div><div class="kick">Contact</div><h2>Hiring a product marketing leader? Let's talk.</h2><div style="color:var(--soft);margin-top:10px">Anthony.Robinson9015@gmail.com · 253-590-9226</div></div>
+  <div class="acts"><a class="pri" href="mailto:Anthony.Robinson9015@gmail.com">Email me</a><a href="tel:+12535909226">Call 253-590-9226</a><button class="ghost" data-resume>View my resume</button><a href="https://www.linkedin.com/in/anthony-robinson-a0936480">LinkedIn</a></div>
+ </div>
+ <div class="wrap"><small>Logos are trademarks of their owners and identify past and present employers. Press and LinkedIn links open the original posts.</small></div>
+</footer>
+
+<script>
+{
+const C=[
+ {id:"tyson",name:"Tyson Foods",short:"Tyson Foods",yr:"2014",when:"January 2014 to January 2015 · Springdale, AR",img:"tyson.svg",
+  roles:[{t:"Field Service Sales Consultant",m:"Springdale, AR",b:[["Led multichannel sales initiatives across retail, food service and distribution.",["sales"]],["Analyzed market trends to build targeted growth strategies.",["data"]],["Ran product quality assessments and competitive analysis.",["data"]]]}]},
+ {id:"hershey",name:"The Hershey Company",short:"Hershey",yr:"2015",when:"January 2015 to March 2016 · Huntsville, AL",img:"hershey.svg",
+  roles:[{t:"Retail Sales Consultant",m:"Huntsville, AL",b:[["Managed an $11M territory across major retail chains, beating sales targets by 18%.",["sales","budget"]],["Built data-driven territory strategies that grew key accounts 25%.",["data","sales"]],["Created and presented quarterly business reviews to regional management.",["exec"]]]}]},
+ {id:"mcdonalds",name:"McDonald's",short:"McDonald's",yr:"2016",when:"April 2016 to August 2018 · Seattle, WA",img:"mcdonalds.svg",red:1,
+  roles:[{t:"U.S. Northwest Regional Marketing Supervisor",m:"Seattle, WA",b:[["Managed a $7.5M marketing budget across 500+ locations ($200M+ in sales).",["budget"]],["Led the regional launch of Uber Eats, reaching 15% adoption in the first quarter.",["launch","partner"]],["Optimized campaigns with market data for 15% efficiency gains.",["data"]],["Presented monthly performance reports to regional leadership and franchise owners.",["exec"]]]}]},
+ {id:"amazon",name:"Amazon",short:"Amazon",yr:"2018",when:"August 2018 to July 2021 · Seattle, WA",img:"amazon.svg",
+  roles:[{t:"Senior Global Product Marketing Manager, Whole Foods Market",m:"Seattle, WA",b:[["Launched 15+ global marketing campaigns, driving $50M+ in incremental revenue.",["launch","gtm"]],["Grew Prime member acquisition 45% through targeted marketing programs.",["lifecycle"]],["Built a localization strategy that drove 35% growth in international markets.",["gtm"]],["Led product marketing for Prime Now grocery delivery, reaching 60% year-over-year growth.",["gtm","launch"]],["Managed a $25M annual marketing budget across global markets.",["budget"]],["Led cross-functional teams of 20+ across marketing, product and analytics.",["lead"]]]}]},
+ {id:"compass",name:"Compass",short:"Compass",yr:"2021",when:"July 2021 to August 2022 · Seattle, WA (Remote)",word:"COMPASS",
+  roles:[{t:"Senior Growth Product Marketing Manager",m:"Real estate technology",b:[["Led GTM for 30+ product launches that grew agent revenue 20% and platform adoption 35%.",["launch","gtm"]],["Defined and validated product-market fit for new features with Product.",["gtm"]],["Set OKRs that improved product adoption metrics 25%.",["lead","data"]],["Built business cases that secured $2M+ in additional product investment.",["exec","budget"]],["Presented monthly growth analyses to senior leadership.",["exec","data"]]]}]},
+ {id:"thumbtack",name:"Thumbtack",short:"Thumbtack",yr:"2022",when:"November 2022 to today · Seattle, WA (Remote)",img:"thumbtack.svg",
+  roles:[{t:"Product Marketing Manager, Partner Marketing",m:"Today",b:[["Lead go-to-market for Thumbtack's AI partnerships, putting pros in front of homeowners in Google AI Mode, Gemini, ChatGPT, Claude and Alexa+. Built the AI Partnership Playbook and the pro notice and opt-out program for AI search.",["ai","partner","gtm"]],["Own pro marketing for Lowe's, Thumbtack's largest retail partnership: the always-on lifecycle program and the Pure Play launch across 1,000+ stores. Weekly claim rate and qualified pros both more than doubled in year one.",["partner","lifecycle","launch"]],["Own go-to-market for Preset Jobs, Thumbtack's fixed-price jobs from retail and OEM partners, including the research-backed naming recommendation.",["gtm","launch"]],["Led launch GTM for the FieldPulse and Bilt partnerships.",["partner","launch"]],["Own pro acquisition and incentive budget, including a paid search reset that cut spend 90% with no material drop in conversion.",["budget","data"]],["Selected as a Marketing and Comms AI Champion; built AI tools that automate campaign reporting and project tracking.",["ai","lead"]]]},
+         {t:"Product Marketing Manager, Home Care and Customer Growth",m:"Earlier at Thumbtack",b:[["Owned GTM for the Home Care launch and the Thumbtack 2.0 brand relaunch; Sales and Services adopted the plan as the standard for every top-priority launch.",["launch","gtm","lead"]],["Owned the logged-out web strategy and homepage messaging tests; earned the Thumbtack MarComms Influential Leadership Award.",["gtm","data","exec"]],["Lifted Home Care activation 60% through value-prop testing.",["data","lifecycle"]],["Opened a new owned channel by showing in-app messages get 8x the response rate.",["lifecycle","data"]],["Positioned launches with OpenAI, Amazon Alexa+, Moen, Samsung and Midea.",["ai","partner"]],["Creatively directed a Thumbtack brand video that reached 10M+ views.",["launch","exec"]]]}]}
+];
+const S={gtm:"Go-to-market",partner:"Partnerships",ai:"AI",launch:"Launches",lifecycle:"Lifecycle and growth",data:"Analytics and testing",budget:"Budget ownership",exec:"Executive communication",lead:"Leadership",sales:"Sales"};
+const ST=[["10+","years in marketing and sales"],["$50M+","incremental revenue, Whole Foods campaigns"],["$32M+","marketing budgets managed"],["30+","launches at Compass"],["2x+","Lowe's weekly claim rate, year one"]];
+const P=[
+ ["Press release","Thumbtack launches as home services collaborator for OpenAI's Operator","January 2025","https://www.businesswire.com/news/home/20250123416639/en/Thumbtack-Launches-as-Home-Services-Collaborator-for-OpenAI%E2%80%99s-New-Operator"],
+ ["Press release","Thumbtack partners with OpenAI to power home services in ChatGPT","October 2025","https://www.businesswire.com/news/home/20251006760229/en/Thumbtack-Partners-with-OpenAI-to-Power-Home-Services-in-ChatGPT"],
+ ["LinkedIn","Thumbtack is now the home services app in ChatGPT","October 2025","https://www.linkedin.com/posts/thumbtack-inc._exciting-news-thumbtack-is-now-the-home-activity-7381045274045050880-50vX"],
+ ["LinkedIn","Thumbtack launches in Anthropic's Claude","April 2026","https://www.linkedin.com/posts/thumbtack-inc%2E_were-helping-homeowners-go-from-oh-no-activity-7453139131465109504-jDV3"],
+ ["LinkedIn","FieldPulse and Thumbtack partnership goes live","July 2026","https://www.linkedin.com/posts/fieldpulse_fieldpulse-thumbtack-activity-7480299020343586817-OnJg"],
+ ["LinkedIn","Thumbtack pros in Google AI Mode","November 2026","https://www.linkedin.com/posts/thumbtack-inc%2E_were-helping-homeowners-go-from-i-need-activity-7523801594967248897-vH1b"],
+ ["Press","Thumbtack brings home services into the Bilt Neighborhood","November 2026","https://press.thumbtack.com/announcements/thumbtack-brings-home-services-directly-into-the-bilt-neighborhood/"],
+ ["LinkedIn","Bilt and Thumbtack launch announcement","November 2026","https://www.linkedin.com/feed/update/urn:li:activity:7525950012850229248"],
+ ["Video","The Thumbtack video I creatively directed (10M+ views)","Facebook","https://www.facebook.com/Thumbtack/videos/1180508346875011/"]
+];
+const $=i=>document.getElementById(i);
+const mark=(c,big)=>c.word?`<span style="font:700 ${big?17:14}px Sora,sans-serif;letter-spacing:.2em;color:#111">${c.word}</span>`:`<img src="img/${c.img}" alt="${c.name} logo">`;
+$("rail").innerHTML=C.map(c=>`<button class="node" data-id="${c.id}" id="n-${c.id}"><span class="tile${c.red?" red":""}">${mark(c)}</span><b>${c.short}</b><small>${c.yr}</small></button>`).join("");
+let skill=null;
+const draw=()=>{$("chapters").innerHTML=[...C].reverse().map(c=>`<article class="ch" id="${c.id}"><div><div class="logo${c.red?" red":""}">${mark(c,1)}</div><h3 class="co">${c.name}</h3><div class="when">${c.when}</div></div><div>${c.roles.map(r=>`<div class="role"><h4>${r.t}</h4><div class="meta">${r.m}</div><ul>${r.b.map(([t,k])=>`<li class="${skill&&k.includes(skill)?"hit":""}">${t}</li>`).join("")}</ul></div>`).join("")}</div></article>`).join("")};
+draw();
+const go=id=>{const el=$(id);if(!el)return;el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600);history.replaceState(null,"","#"+id)};
+$("rail").addEventListener("click",e=>{const b=e.target.closest(".node");if(b)go(b.dataset.id)});
+$("chips").innerHTML=Object.entries(S).map(([k,v])=>`<button id="s-${k}" data-k="${k}" aria-pressed="false">${v}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;skill=skill===b.dataset.k?null:b.dataset.k;
+ document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===skill));draw();
+ let n=0,at=[];C.forEach(c=>{const m=c.roles.flatMap(r=>r.b).filter(([,k])=>k.includes(skill)).length;n+=m;if(m)at.push(c.short);$("n-"+c.id).classList.toggle("dim",!!skill&&!m);$(c.id).classList.toggle("dim",!!skill&&!m)});
+ $("note").textContent=skill?`${S[skill]}: ${n} examples across ${at.join(", ")}.`:""});
+$("stats").innerHTML=ST.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+const cls={LinkedIn:"li",Video:"vid"};
+$("plist").innerHTML=P.map(([k,t,d,u])=>`<a href="${u}"><span class="k ${cls[k]||""}">${k}</span><span><strong>${t}</strong><em>${d}</em></span><span class="arr">↗</span></a>`).join("");
+const top0=()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo({top:0,left:0,behavior:"instant"})};
+const enter=()=>{top0();document.body.classList.add("entered");document.body.classList.remove("locked");top0();setTimeout(()=>{$("gate").hidden=true;top0();const f=document.querySelector(".brand");f&&f.setAttribute("tabindex","-1");f&&f.focus({preventScroll:true})},950)};
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+$("open").addEventListener("click",enter);
+addEventListener("keydown",e=>{if(!document.body.classList.contains("entered")&&(e.key==="Enter"||e.key==="Escape")){e.preventDefault();enter()}});
+const rv=$("rv");let last=null;
+const openR=()=>{last=document.activeElement;rv.classList.add("on");document.body.classList.add("locked");$("rvClose").focus()};
+const closeR=()=>{rv.classList.remove("on");if(document.body.classList.contains("entered"))document.body.classList.remove("locked");last&&last.focus()};
+document.querySelectorAll("[data-resume]").forEach(b=>b.addEventListener("click",openR));
+$("rvClose").addEventListener("click",closeR);
+rv.addEventListener("click",e=>{if(e.target===rv)closeR()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&rv.classList.contains("on"))closeR()});
+const h=location.hash.slice(1);
+if(h){document.body.classList.add("entered");document.body.classList.remove("locked");$("gate").hidden=true;setTimeout(()=>{const el=$(h);if(el)el.scrollIntoView({block:"start"})},50)}
+else $("open").focus();
+}
+</script>
+</body>
+</html>
