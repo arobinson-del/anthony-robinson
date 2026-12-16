@@ -142,6 +142,8 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
 @media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr)}.plist{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:1}.fam{aspect-ratio:4/5}}
 @media(max-width:600px){header.top .wrap{flex-wrap:wrap;gap:4px;padding-block:10px}nav.links{width:100%;margin-inline:-6px;padding-bottom:2px;scrollbar-width:none}nav.links::-webkit-scrollbar{display:none}nav.links a,.navres{min-height:40px;display:inline-flex;align-items:center}.rail{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.rail::before{display:none}.track{overflow:visible}.node .tile{width:96px;height:80px}.node .tile img{width:70px;height:48px}#gate .in{padding-bottom:max(28px,env(safe-area-inset-bottom))}#rv .pages{padding:14px 8px 40px}.zoom{display:block}}
 @media(max-width:520px){.likes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.plist a{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.plist .k{grid-column:1;justify-self:start}.plist a>span:nth-child(2){grid-column:1}.plist .arr{grid-column:2;grid-row:1/span 2}}
+@media(max-width:860px){.peru img{aspect-ratio:auto;height:auto;object-fit:contain}.peru figcaption{position:static;background:var(--panel);padding:14px 16px}.fam{aspect-ratio:auto}.fam img{height:auto;object-fit:contain}}
 .zoom{display:none;color:var(--soft);font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -244,7 +246,7 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
 
 <footer class="band" id="contact">
  <div class="wrap">
-  <div><div class="kick">Contact</div><h2>Hiring a product marketing leader? Let's talk.</h2><div style="color:var(--soft);margin-top:10px">Anthony.Robinson9015@gmail.com · 253-590-9226</div></div>
+  <div><div class="kick">Contact</div><h2>Hiring a product marketing leader? Let's talk.</h2><div style="color:var(--soft);margin-top:10px">Anthony.Robinson9015@gmail.com · <span style="white-space:nowrap">253-590-9226</span></div></div>
   <div class="acts"><a class="pri" href="mailto:Anthony.Robinson9015@gmail.com">Email me</a><a href="tel:+12535909226">Call 253-590-9226</a><button class="ghost" data-resume>View my resume</button><a href="https://www.linkedin.com/in/anthony-robinson-a0936480">LinkedIn</a></div>
  </div>
  <div class="wrap"><small>Logos are trademarks of their owners and identify past and present employers. Press and LinkedIn links open the original posts.</small></div>
