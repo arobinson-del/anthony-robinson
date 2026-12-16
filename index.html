@@ -11,7 +11,8 @@
 :root{color-scheme:dark;--bg:#0f1113;--panel:#171a1e;--panel2:#1d2126;--line:#2b3037;--ink:#f4f1ea;--soft:#a7aeb6;--acc:#ff6a3d;--acc2:#ffb199}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.locked,body.locked{overflow:hidden}
 body.locked{overflow:hidden}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0;font-weight:600}
 h2{font-size:clamp(30px,4vw,46px)}
@@ -139,7 +140,9 @@ footer .acts a{min-height:48px;display:inline-flex;align-items:center;padding:0 
 footer .acts a.pri{background:var(--acc);color:#16110f;border-color:var(--acc);font-weight:600}
 footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
 @media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr)}.plist{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:1}.fam{aspect-ratio:4/5}}
-@media(max-width:520px){.likes{grid-template-columns:minmax(0,1fr)}nav.links{display:none}}
+@media(max-width:600px){header.top .wrap{flex-wrap:wrap;gap:4px;padding-block:10px}nav.links{width:100%;margin-inline:-6px;padding-bottom:2px;scrollbar-width:none}nav.links::-webkit-scrollbar{display:none}nav.links a,.navres{min-height:40px;display:inline-flex;align-items:center}.rail{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.rail::before{display:none}.track{overflow:visible}.node .tile{width:96px;height:80px}.node .tile img{width:70px;height:48px}#gate .in{padding-bottom:max(28px,env(safe-area-inset-bottom))}#rv .pages{padding:14px 8px 40px}.zoom{display:block}}
+@media(max-width:520px){.likes{grid-template-columns:minmax(0,1fr)}}
+.zoom{display:none;color:var(--soft);font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -199,7 +202,7 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
    <div class="kick">Highlights</div>
    <h2>Work that earns attention, from leaders and audiences</h2>
    <div class="hgrid">
-    <div class="card"><div class="ph"><img src="img/award.jpg" alt="Thumbtack MarComms Influential Leadership award trophy engraved with Anthony Robinson"></div><div class="tx"><h3>Influential Leadership Award</h3><p>Thumbtack MarComms, for shaping the logged-out web strategy and homepage messaging with Product, Design and Data Science.</p></div></div>
+    <div class="card"><div class="ph"><img loading="lazy" width="1200" height="1600" src="img/award.jpg" alt="Thumbtack MarComms Influential Leadership award trophy engraved with Anthony Robinson"></div><div class="tx"><h3>Influential Leadership Award</h3><p>Thumbtack MarComms, for shaping the logged-out web strategy and homepage messaging with Product, Design and Data Science.</p></div></div>
     <div class="card"><div class="tx" style="flex:1;display:flex;flex-direction:column;justify-content:space-between"><div><div class="big">10M+</div><h3 style="margin-top:14px">views on a Thumbtack video I creatively directed</h3><p>Concept to final cut, in partnership with Thumbtack's brand team.</p></div><a class="cta" href="https://www.facebook.com/Thumbtack/videos/1180508346875011/">Watch the video →</a></div></div>
     <div class="card"><div class="tx"><div class="big">5</div><h3 style="margin-top:14px">AI platforms where I took Thumbtack pros to market</h3><p>Google AI Mode, Gemini, ChatGPT, Claude and Alexa+, plus the playbook that standardizes every AI launch.</p></div></div>
    </div>
@@ -218,7 +221,7 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
 
  <section class="band about" id="about">
   <div class="wrap">
-   <div class="fam"><img src="img/family.jpg" alt="Anthony with his wife and two daughters, dressed in white for a holiday portrait"></div>
+   <div class="fam"><img loading="lazy" width="1067" height="1600" src="img/family.jpg" alt="Anthony with his wife and two daughters, dressed in white for a holiday portrait"></div>
    <div>
     <div class="kick">About me</div>
     <h2>A #girldad who brings the same care home and to every launch</h2>
@@ -229,14 +232,14 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
      <div><h3>Workouts</h3><p>Training keeps me sharp, steady and ready for the day.</p></div>
      <div><h3>Travel</h3><p>New places, new food, new perspective.</p></div>
     </div>
-    <figure class="peru" style="margin-inline:0;margin-bottom:0"><img src="img/peru.jpg" alt="Anthony and his wife at Machu Picchu, Peru"><figcaption><b>Favorite place I've traveled: Peru</b>Machu Picchu with my wife.</figcaption></figure>
+    <figure class="peru" style="margin-inline:0;margin-bottom:0"><img loading="lazy" width="1600" height="1200" src="img/peru.jpg" alt="Anthony and his wife at Machu Picchu, Peru"><figcaption><b>Favorite place I've traveled: Peru</b>Machu Picchu with my wife.</figcaption></figure>
    </div>
   </div>
  </section>
 </main>
 <div id="rv" role="dialog" aria-modal="true" aria-label="Anthony Robinson resume">
  <div class="bar"><b>Resume · Anthony Robinson</b><button id="rvClose">Close</button></div>
- <div class="pages"><img src="img/resume-1.png" alt="Resume page 1 of 2: contact, education and professional experience at Thumbtack and Compass"><img src="img/resume-2.png" alt="Resume page 2 of 2: experience at Amazon, McDonald's, Hershey's and Tyson Foods, plus skills and tools"></div>
+ <div class="pages"><div class="zoom">Pinch to zoom</div><img loading="lazy" width="1445" height="1870" src="img/resume-1.png" alt="Resume page 1 of 2: contact, education and professional experience at Thumbtack and Compass"><img loading="lazy" width="1445" height="1870" src="img/resume-2.png" alt="Resume page 2 of 2: experience at Amazon, McDonald's, Hershey's and Tyson Foods, plus skills and tools"></div>
 </div>
 
 <footer class="band" id="contact">
@@ -299,14 +302,14 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";
 $("open").addEventListener("click",enter);
 addEventListener("keydown",e=>{if(!document.body.classList.contains("entered")&&(e.key==="Enter"||e.key==="Escape")){e.preventDefault();enter()}});
 const rv=$("rv");let last=null;
-const openR=()=>{last=document.activeElement;rv.classList.add("on");document.body.classList.add("locked");$("rvClose").focus()};
-const closeR=()=>{rv.classList.remove("on");if(document.body.classList.contains("entered"))document.body.classList.remove("locked");last&&last.focus()};
+const openR=()=>{last=document.activeElement;rv.classList.add("on");document.body.classList.add("locked");document.documentElement.classList.add("locked");$("rvClose").focus()};
+const closeR=()=>{rv.classList.remove("on");document.documentElement.classList.remove("locked");if(document.body.classList.contains("entered"))document.body.classList.remove("locked");last&&last.focus()};
 document.querySelectorAll("[data-resume]").forEach(b=>b.addEventListener("click",openR));
 $("rvClose").addEventListener("click",closeR);
 rv.addEventListener("click",e=>{if(e.target===rv)closeR()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&rv.classList.contains("on"))closeR()});
 const h=location.hash.slice(1);
-if(h){document.body.classList.add("entered");document.body.classList.remove("locked");$("gate").hidden=true;setTimeout(()=>{const el=$(h);if(el)el.scrollIntoView({block:"start"})},50)}
+if(h){document.body.classList.add("entered");document.body.classList.remove("locked");$("gate").hidden=true;const jump=()=>{const el=$(h);if(el)el.scrollIntoView({block:"start"})};setTimeout(jump,50);addEventListener("load",jump,{once:true})}
 else $("open").focus();
 }
 </script>
