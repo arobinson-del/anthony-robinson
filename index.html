@@ -84,16 +84,9 @@ nav.links a:hover{color:var(--ink);background:var(--panel)}
 .role ul{margin:0;padding-left:18px}
 .role li{margin:9px 0;max-width:72ch;color:#e4e0d8}
 .role li.hit{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:4px}
-.rbtn{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#16110f;font-weight:600;cursor:pointer;font-size:14px}
-.navres{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer;font-size:15px;margin-left:4px}
-footer .acts .ghost{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-size:16px}
-#rv{position:fixed;inset:0;z-index:60;background:#0b0c0ef2;display:none;flex-direction:column}
-#rv.on{display:flex}
-#rv .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
-#rv .bar b{font:600 17px Sora,sans-serif}
-#rv .bar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
-#rv .pages{overflow:auto;padding:24px 16px 48px;display:grid;justify-items:center;gap:20px}
-#rv .pages img{width:min(100%,880px);border-radius:8px;box-shadow:0 20px 50px #000a;background:#fff}
+.rbtn{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:0;background:var(--acc);color:#16110f;font-weight:600;cursor:pointer;font-size:14px;text-decoration:none}
+.rbtn.alt{background:none;border:1px solid var(--acc);color:var(--acc)}
+.navres{text-decoration:none;display:inline-flex;align-items:center;flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer;font-size:15px;margin-left:4px}
 /* highlights */
 .hl{background:var(--panel)}
 .hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
@@ -140,11 +133,9 @@ footer .acts a{min-height:48px;display:inline-flex;align-items:center;padding:0 
 footer .acts a.pri{background:var(--acc);color:#16110f;border-color:var(--acc);font-weight:600}
 footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
 @media(max-width:860px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.hgrid{grid-template-columns:minmax(0,1fr)}.plist{grid-template-columns:minmax(0,1fr)}.ch{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:1}.fam{aspect-ratio:4/5}}
-@media(max-width:600px){header.top .wrap{flex-wrap:wrap;gap:4px;padding-block:10px}nav.links{width:100%;margin-inline:-6px;padding-bottom:2px;scrollbar-width:none}nav.links::-webkit-scrollbar{display:none}nav.links a,.navres{min-height:40px;display:inline-flex;align-items:center}.rail{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.rail::before{display:none}.track{overflow:visible}.node .tile{width:96px;height:80px}.node .tile img{width:70px;height:48px}#gate .in{padding-bottom:max(28px,env(safe-area-inset-bottom))}#rv .pages{padding:14px 8px 40px}.zoom{display:block}}
-@media(max-width:520px){.likes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header.top .wrap{flex-wrap:wrap;gap:4px;padding-block:10px}nav.links{width:100%;margin-inline:-6px;padding-bottom:2px;scrollbar-width:none}nav.links::-webkit-scrollbar{display:none}nav.links a,.navres{min-height:40px;display:inline-flex;align-items:center}.rail{min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.rail::before{display:none}.track{overflow:visible}.node .tile{width:96px;height:80px}.node .tile img{width:70px;height:48px}#gate .in{padding-bottom:max(28px,env(safe-area-inset-bottom))}@media(max-width:520px){.likes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.plist a{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.plist .k{grid-column:1;justify-self:start}.plist a>span:nth-child(2){grid-column:1}.plist .arr{grid-column:2;grid-row:1/span 2}}
 @media(max-width:860px){.peru img{aspect-ratio:auto;height:auto;object-fit:contain}.peru figcaption{position:static;background:var(--panel);padding:14px 16px}.fam{aspect-ratio:auto}.fam img{height:auto;object-fit:contain}}
-.zoom{display:none;color:var(--soft);font-size:13px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -161,7 +152,7 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
 <header class="top">
  <div class="wrap">
   <div class="brand"><i></i>Anthony Robinson</div>
-  <nav class="links"><a href="#work">Work</a><a href="#highlights">Highlights</a><a href="#proof">Proof</a><a href="#about">About me</a><a href="#contact">Contact</a><button class="navres" data-resume>Resume</button></nav>
+  <nav class="links"><a href="#work">Work</a><a href="#highlights">Highlights</a><a href="#proof">Proof</a><a href="#about">About me</a><a href="#contact">Contact</a><a class="navres" href="https://arobinson-del.github.io/anthony-robinson/Anthony-Robinson-Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
  </div>
 </header>
 
@@ -172,7 +163,7 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
     <div class="kick">Hi, I'm Anthony.</div>
     <h1>I turn partnerships and products into growth.</h1>
     <p class="lead">Product marketing leader with 10+ years across CPG, consumer commerce, real estate tech and home services. Today I lead go-to-market for Thumbtack's AI and retail partnerships, putting local pros in front of homeowners on Google, ChatGPT, Claude, Alexa+ and in Lowe's stores.</p>
-    <div class="tags"><button class="rbtn" data-resume>View my resume</button><span>Go-to-market</span><span>AI partnerships</span><span>Retail partnerships</span><span>Lifecycle</span><span>Launches</span></div>
+    <div class="tags"><a class="rbtn" href="https://arobinson-del.github.io/anthony-robinson/Anthony-Robinson-Resume.pdf" target="_blank" rel="noopener">View my resume (PDF)</a><a class="rbtn alt" href="https://arobinson-del.github.io/anthony-robinson/Anthony-Robinson-Resume.pdf" download="Anthony-Robinson-Resume.pdf">Download</a><span>Go-to-market</span><span>AI partnerships</span><span>Retail partnerships</span><span>Lifecycle</span><span>Launches</span></div>
    </div>
    <div class="portrait"><img src="img/stage.jpg" alt="Anthony presenting on stage at a Thumbtack event"></div>
   </div>
@@ -239,15 +230,12 @@ footer small{display:block;color:var(--soft);font-size:13px;margin-top:26px}
   </div>
  </section>
 </main>
-<div id="rv" role="dialog" aria-modal="true" aria-label="Anthony Robinson resume">
- <div class="bar"><b>Resume · Anthony Robinson</b><button id="rvClose">Close</button></div>
- <div class="pages"><div class="zoom">Pinch to zoom</div><img loading="lazy" width="1445" height="1870" src="img/resume-1.png" alt="Resume page 1 of 2: contact, education and professional experience at Thumbtack and Compass"><img loading="lazy" width="1445" height="1870" src="img/resume-2.png" alt="Resume page 2 of 2: experience at Amazon, McDonald's, Hershey's and Tyson Foods, plus skills and tools"></div>
-</div>
+
 
 <footer class="band" id="contact">
  <div class="wrap">
   <div><div class="kick">Contact</div><h2>Hiring a product marketing leader? Let's talk.</h2><div style="color:var(--soft);margin-top:10px">Anthony.Robinson9015@gmail.com · <span style="white-space:nowrap">253-590-9226</span></div></div>
-  <div class="acts"><a class="pri" href="mailto:Anthony.Robinson9015@gmail.com">Email me</a><a href="tel:+12535909226">Call 253-590-9226</a><button class="ghost" data-resume>View my resume</button><a href="https://www.linkedin.com/in/anthony-robinson-a0936480">LinkedIn</a></div>
+  <div class="acts"><a class="pri" href="mailto:Anthony.Robinson9015@gmail.com">Email me</a><a href="tel:+12535909226">Call 253-590-9226</a><a href="https://arobinson-del.github.io/anthony-robinson/Anthony-Robinson-Resume.pdf" target="_blank" rel="noopener">View my resume</a><a href="https://arobinson-del.github.io/anthony-robinson/Anthony-Robinson-Resume.pdf" download="Anthony-Robinson-Resume.pdf">Download PDF</a><a href="https://www.linkedin.com/in/anthony-robinson-a0936480">LinkedIn</a></div>
  </div>
  <div class="wrap"><small>Logos are trademarks of their owners and identify past and present employers. Press and LinkedIn links open the original posts.</small></div>
 </footer>
@@ -303,13 +291,6 @@ const enter=()=>{top0();document.body.classList.add("entered");document.body.cla
 if("scrollRestoration" in history)history.scrollRestoration="manual";
 $("open").addEventListener("click",enter);
 addEventListener("keydown",e=>{if(!document.body.classList.contains("entered")&&(e.key==="Enter"||e.key==="Escape")){e.preventDefault();enter()}});
-const rv=$("rv");let last=null;
-const openR=()=>{last=document.activeElement;rv.classList.add("on");document.body.classList.add("locked");document.documentElement.classList.add("locked");$("rvClose").focus()};
-const closeR=()=>{rv.classList.remove("on");document.documentElement.classList.remove("locked");if(document.body.classList.contains("entered"))document.body.classList.remove("locked");last&&last.focus()};
-document.querySelectorAll("[data-resume]").forEach(b=>b.addEventListener("click",openR));
-$("rvClose").addEventListener("click",closeR);
-rv.addEventListener("click",e=>{if(e.target===rv)closeR()});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&rv.classList.contains("on"))closeR()});
 const h=location.hash.slice(1);
 if(h){document.body.classList.add("entered");document.body.classList.remove("locked");$("gate").hidden=true;const jump=()=>{const el=$(h);if(el)el.scrollIntoView({block:"start"})};setTimeout(jump,50);addEventListener("load",jump,{once:true})}
 else $("open").focus();
